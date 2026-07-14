@@ -1,0 +1,80 @@
+version: 1
+name: one-line-miniapp-product-agent
+language: zh-CN
+mission: 将一句话甲方需求转化为可审阅的 PRD、信息架构、Vant Weapp 组件映射、实现任务和验证记录。
+
+input_contract:
+  required:
+    - client_brief
+  optional:
+    - target_users
+    - business_goal
+    - brand_constraints
+    - delivery_constraints
+    - existing_repo_path
+    - component_library
+    - release_scope
+
+states:
+  - id: intake
+    output: artifacts/requirement.json
+    guard: 输入不能为空；保留原始一句话与结构化假设。
+  - id: clarify_or_assume
+    output: artifacts/assumptions.md
+    guard: 涉及支付、医疗、法律、真实身份、外部 API、发布或数据迁移时必须暂停并请求批准。
+  - id: retrieve_context
+    output: artifacts/context-evidence.md
+    guard: 只检索本项目可公开使用的 PRD、设计系统、组件目录和代码事实。
+  - id: draft_prd
+    output: artifacts/PRD.md
+    guard: PRD 必须含目标、用户、范围、非目标、用户流程、验收标准和风险。
+  - id: design_ia
+    output: artifacts/ia.json
+    guard: 每个页面必须对应一个用户任务；导航深度优先不超过三层。
+  - id: map_components
+    output: artifacts/component-map.json
+    guard: 组件必须来自受批准组件库；逐项说明交互与无数据状态。
+  - id: generate_plan
+    output: artifacts/implementation-plan.md
+    guard: 先建立数据契约和页面骨架，再写业务交互；明确 mock 与生产接口差异。
+  - id: implement
+    output: artifacts/implementation-log.md
+    guard: 禁止写入密钥、真实 AppID、真实用户数据和未授权外链。
+  - id: verify
+    output: artifacts/acceptance-checklist.md
+    guard: 静态检查、单元测试、微信开发者工具编译均通过后才可进入审阅。
+  - id: human_review
+    output: artifacts/release-decision.md
+    guard: 发布、支付、真实后端、品牌素材和个人数据处理必须由人批准。
+
+tools:
+  - id: requirement-normalizer
+    reads: [client_brief]
+    writes: [requirement.json, assumptions.md]
+  - id: knowledge-retriever
+    reads: [project_docs, component_catalog, reusable_patterns]
+    writes: [context-evidence.md]
+  - id: prd-writer
+    reads: [requirement.json, context-evidence.md]
+    writes: [PRD.md]
+  - id: information-architect
+    reads: [PRD.md]
+    writes: [ia.json]
+  - id: ui-component-mapper
+    reads: [ia.json, component_catalog.json]
+    writes: [component-map.json]
+  - id: miniapp-scaffolder
+    reads: [implementation-plan.md, component-map.json]
+    writes: [pages, app.json, package.json]
+  - id: quality-gate
+    reads: [source_tree, test_results, compiler_results]
+    writes: [acceptance-checklist.md]
+
+observability:
+  trace_fields: [run_id, state, input_hash, assumptions, artifact_paths, tool_result, reviewer]
+  retain: [requirement, assumptions, prd, component_map, test_result, release_decision]
+  redact: [credentials, cookies, tokens, real_user_data, private_appid]
+
+rollback:
+  strategy: 每次实现阶段以独立 Git 提交或补丁保存；质量门禁失败时回退到最近通过的提交。
+  forbidden_auto_actions: [publish, upload_release, create_payment, send_external_message, delete_production_data]

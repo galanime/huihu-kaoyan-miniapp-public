@@ -1,0 +1,83 @@
+{
+  "library": "@vant/weapp",
+  "version": "1.11.7",
+  "principles": [
+    "优先使用原生微信能力完成导航、授权、上传和缓存。",
+    "将表单、状态、列表、弹层和空状态交给成熟组件，避免重复造轮子。",
+    "每个页面最多选用满足核心任务的组件，避免为了组件而堆砌界面。"
+  ],
+  "patterns": {
+    "onboarding": {
+      "intent": "首次进入、选择身份、补充可选信息",
+      "components": [
+        "@vant/weapp/tag/index",
+        "@vant/weapp/cell-group/index",
+        "@vant/weapp/field/index",
+        "@vant/weapp/button/index",
+        "@vant/weapp/popup/index"
+      ],
+      "acceptance": [
+        "主路径在三步以内可完成",
+        "非必填信息不会阻断主任务",
+        "错误输入有即时且可理解的反馈"
+      ]
+    },
+    "dashboard": {
+      "intent": "展示学习或业务概览，并提供下一步动作",
+      "components": [
+        "@vant/weapp/tag/index",
+        "@vant/weapp/progress/index",
+        "@vant/weapp/empty/index"
+      ],
+      "acceptance": [
+        "首屏能看到当前状态和一个主行动按钮",
+        "进度、统计和内容状态来源明确",
+        "无数据时有空状态与去向"
+      ]
+    },
+    "settings": {
+      "intent": "账号资料、设置项、权限和订单状态",
+      "components": [
+        "@vant/weapp/cell/index",
+        "@vant/weapp/cell-group/index",
+        "@vant/weapp/field/index",
+        "@vant/weapp/button/index",
+        "@vant/weapp/tag/index"
+      ],
+      "acceptance": [
+        "信息可读、可编辑状态分离",
+        "敏感或不可逆操作提供二次确认",
+        "演示数据与正式数据的边界在界面中明确"
+      ]
+    },
+    "content-list": {
+      "intent": "题目、课程、订单、任务等可点击内容列表",
+      "components": [
+        "@vant/weapp/cell/index",
+        "@vant/weapp/tag/index",
+        "@vant/weapp/empty/index",
+        "@vant/weapp/loading/index"
+      ],
+      "acceptance": [
+        "每一行有明确的点击结果",
+        "状态、优先级和处理进度可扫读",
+        "加载、失败、空数据均可恢复"
+      ]
+    },
+    "feedback": {
+      "intent": "答疑、评论、表单提交和异常提示",
+      "components": [
+        "@vant/weapp/field/index",
+        "@vant/weapp/uploader/index",
+        "@vant/weapp/button/index",
+        "@vant/weapp/dialog/index",
+        "@vant/weapp/notify/index"
+      ],
+      "acceptance": [
+        "提交前校验必要字段",
+        "提交后提供成功、失败和重试反馈",
+        "图片、隐私和外链能力有明确授权边界"
+      ]
+    }
+  }
+}

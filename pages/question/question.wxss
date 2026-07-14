@@ -1,0 +1,297 @@
+.question-panel,
+.result-panel,
+.stats-panel,
+.editor-panel,
+.comments-panel {
+  position: relative;
+  padding: 28rpx;
+  margin-bottom: 22rpx;
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  font-size: 28rpx;
+  color: rgba(26, 86, 219, 0.14);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.question-school {
+  color: #1a56db;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.question-stem {
+  margin: 16rpx 0 24rpx;
+  font-size: 34rpx;
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 22rpx;
+  border-radius: 22rpx;
+  background: #f7faff;
+  margin-bottom: 18rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.18s ease;
+}
+
+.is-selected {
+  border-color: #1a56db;
+  background: #edf4ff;
+  box-shadow: 0 10rpx 24rpx rgba(26, 86, 219, 0.12);
+}
+
+.option-label {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #dceafe;
+  color: #1a56db;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.is-selected .option-label {
+  background: #1a56db;
+  color: #fff;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 28rpx;
+  line-height: 1.65;
+  color: #1f2937;
+}
+
+.option-check {
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #1a56db;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.submit-btn,
+.editor-btn {
+  margin-top: 10rpx;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  margin-bottom: 18rpx;
+  font-size: 28rpx;
+}
+
+.result-label {
+  color: #718096;
+}
+
+.result-value {
+  flex: 1;
+  text-align: right;
+}
+
+.is-right-text {
+  color: #1f8e4d;
+  font-weight: 700;
+}
+
+.is-wrong-text {
+  color: #d14b3f;
+  font-weight: 700;
+}
+
+.explanation {
+  margin-top: 14rpx;
+  padding: 22rpx;
+  background: #f8fbff;
+  border-radius: 20rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18rpx;
+}
+
+.stats-item {
+  padding: 24rpx;
+  background: #f7faff;
+  border-radius: 20rpx;
+}
+
+.stats-number {
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.mistake-box {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  background: #fff7ed;
+  border-radius: 20rpx;
+}
+
+.mistake-title {
+  font-size: 26rpx;
+  color: #c2410c;
+  font-weight: 700;
+}
+
+.mistake-value {
+  margin: 10rpx 0;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.vip-hint {
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #c2410c;
+}
+
+.editor-input {
+  width: 100%;
+  min-height: 160rpx;
+  background: #f7faff;
+  border-radius: 20rpx;
+  padding: 22rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+}
+
+.composer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.plus-btn {
+  margin: 0;
+  width: 72rpx;
+  max-width: 72rpx;
+  min-width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1a56db;
+  font-size: 36rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.upload-tip {
+  flex: 1;
+  color: #718096;
+  font-size: 22rpx;
+}
+
+.mini-submit {
+  margin: 0;
+  min-width: 210rpx;
+  line-height: 72rpx;
+  font-size: 24rpx;
+}
+
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.feed-image {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+}
+
+.preview-wrap {
+  position: relative;
+}
+
+.remove-image {
+  position: absolute;
+  right: -10rpx;
+  top: -10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  text-align: center;
+  line-height: 40rpx;
+  font-size: 26rpx;
+}
+
+.comment-item {
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #edf2f7;
+}
+
+.comment-type {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eef5ff;
+  color: #1a56db;
+  font-size: 22rpx;
+}
+
+.comment-content {
+  margin: 14rpx 0 12rpx;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.nav-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.nav-btn,
+.feedback-btn {
+  border-radius: 999rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1a56db, #3b82f6);
+  color: #fff;
+}
+
+.secondary {
+  background: #dbeafe;
+  color: #1a56db;
+}
+
+.feedback-btn {
+  margin-top: 18rpx;
+  background: #0f172a;
+}

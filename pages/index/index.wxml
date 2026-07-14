@@ -1,0 +1,130 @@
+<view wx:if="{{dashboard}}" class="page">
+  <view wx:if="{{dashboard.mode === 'student'}}">
+    <view class="topbar">
+      <view class="school-wrap">
+        <image class="current-school-logo" src="{{dashboard.school.logo}}" mode="aspectFit" lazy-load />
+        <view class="school-copy">
+          <van-tag type="primary" plain round>当前院校</van-tag>
+          <view class="school-code">{{dashboard.school.name}} · {{dashboard.school.code}}</view>
+        </view>
+      </view>
+      <van-tag type="{{dashboard.vipStatus === 'active' ? 'success' : 'warning'}}" plain round>{{dashboard.vipStatus === 'active' ? 'VIP 已开通' : '公开演示'}}</van-tag>
+    </view>
+
+    <swiper class="hero-swiper" indicator-dots autoplay circular interval="3500" duration="500" skip-hidden-item-layout>
+      <block wx:for="{{dashboard.banners}}" wx:key="id">
+        <swiper-item>
+          <view class="banner card" style="{{item.background}}">
+            <view class="banner-mask"></view>
+            <view class="banner-orb"></view>
+            <view class="banner-content">
+              <van-tag color="rgba(255,255,255,0.18)" text-color="#FFFFFF" round>学习计划</van-tag>
+              <view class="banner-title">{{item.title}}</view>
+              <view class="banner-desc">{{item.desc}}</view>
+            </view>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <view class="container">
+      <view class="stats-bar card">
+        <view class="stats-pill"><view class="stats-number">{{dashboard.statsBar.chapterCount}}</view><view class="stats-label">章节</view></view>
+        <view class="stats-pill"><view class="stats-number">{{dashboard.statsBar.totalQuestions}}</view><view class="stats-label">题目</view></view>
+        <view class="stats-pill"><view class="stats-number">{{dashboard.statsBar.completed}}</view><view class="stats-label">已完成</view></view>
+        <view class="stats-pill"><view class="stats-number">{{dashboard.statsBar.accuracy}}%</view><view class="stats-label">正确率</view></view>
+      </view>
+
+      <view class="summary-row">
+        <block wx:for="{{dashboard.summaryTips}}" wx:key="label">
+          <view class="summary-tip card">
+            <view class="summary-label">{{item.label}}</view>
+            <view class="summary-value">{{item.value}}</view>
+          </view>
+        </block>
+      </view>
+
+      <view class="section-head">
+        <view>
+          <view class="section-title">开始学习</view>
+          <view class="section-caption">快速进入高频学习场景</view>
+        </view>
+        <view class="section-link" bindtap="openChapterPage">查看全部</view>
+      </view>
+
+      <view class="shortcut-grid">
+        <block wx:for="{{dashboard.shortcuts}}" wx:key="id">
+          <view class="shortcut-card card" data-id="{{item.id}}" bindtap="openShortcut">
+            <view class="shortcut-icon-wrap"><view class="shortcut-icon">{{item.icon}}</view></view>
+            <view class="shortcut-title">{{item.title}}</view>
+            <view class="shortcut-desc">{{item.desc}}</view>
+            <view class="shortcut-arrow">→</view>
+          </view>
+        </block>
+      </view>
+
+      <view class="section-head">
+        <view>
+          <view class="section-title">章节概览</view>
+          <view class="section-caption">从每一章的未完成题开始</view>
+        </view>
+        <view class="section-link" bindtap="openChapterPage">全部章节</view>
+      </view>
+
+      <block wx:for="{{dashboard.chapters}}" wx:key="id">
+        <view class="chapter-card card" data-id="{{item.id}}" bindtap="openChapterQuestion">
+          <view class="chapter-top">
+            <view>
+              <view class="chapter-title">{{item.chapterTitle}}</view>
+              <view class="chapter-meta">{{item.progressText}} · 共 {{item.questionCount}} 题</view>
+            </view>
+            <view class="chapter-arrow">›</view>
+          </view>
+          <van-progress custom-class="chapter-progress" percentage="{{item.progress}}" pivot-text="{{item.progressText}}" color="#1E5BFF" track-color="#E7EEFC" stroke-width="8" />
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view wx:else class="container">
+    <view class="staff-hero card">
+      <van-tag color="rgba(255,255,255,0.14)" text-color="#FFFFFF" round>{{dashboard.roleLabel}}</van-tag>
+      <view class="staff-title">{{dashboard.profileName}}的工作台</view>
+      <view class="staff-desc">答疑处理、官方回复和数据概览集中展示在这一页。</view>
+    </view>
+
+    <view class="stats-bar card">
+      <block wx:for="{{dashboard.overviewCards}}" wx:key="label">
+        <view class="stats-pill staff-pill">
+          <view class="staff-pill-value">{{item.value}}</view>
+          <view class="staff-pill-label">{{item.label}}</view>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-head"><view class="section-title">快捷入口</view></view>
+    <view class="shortcut-grid">
+      <block wx:for="{{dashboard.shortcuts}}" wx:key="id">
+        <view class="shortcut-card card" data-id="{{item.id}}" bindtap="openShortcut">
+          <view class="shortcut-icon-wrap"><view class="shortcut-icon">{{item.icon}}</view></view>
+          <view class="shortcut-title">{{item.title}}</view>
+          <view class="shortcut-desc">{{item.desc}}</view>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-head"><view class="section-title">待处理列表</view></view>
+    <block wx:for="{{dashboard.todoList}}" wx:key="id">
+      <view class="chapter-card card" data-id="{{item.id}}" bindtap="openThread">
+        <view class="thread-top">
+          <view>
+            <view class="chapter-title">{{item.title}}</view>
+            <view class="chapter-meta">{{item.schoolName}} · {{item.statusText}} · {{item.assigneeText}}</view>
+          </view>
+          <van-tag type="warning" plain round>{{item.priorityText}}</van-tag>
+        </view>
+        <view class="thread-preview">{{item.lastMessagePreview}}</view>
+      </view>
+    </block>
+  </view>
+</view>

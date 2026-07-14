@@ -1,0 +1,53 @@
+<view wx:if="{{pageData}}" class="container">
+  <view class="hero card">
+    <view class="hero-main">
+      <image class="hero-logo" src="{{pageData.school.logo}}" mode="aspectFit" lazy-load />
+      <view>
+        <view class="hero-code">{{pageData.school.shortName}} {{pageData.school.code}}</view>
+        <view class="hero-title">{{pageData.school.name}}</view>
+        <view class="muted">{{pageData.school.subject}} · {{selectedMode === 'chapter' ? '按章节刷题' : '知识点合集'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <block wx:for="{{pageData.tabs}}" wx:key="id">
+      <view class="tab-item {{selectedMode === item.id ? 'is-active' : ''}}" data-id="{{item.id}}" bindtap="switchMode">
+        {{item.text}}
+      </view>
+    </block>
+  </view>
+
+  <block wx:for="{{pageData.chapters}}" wx:key="id">
+    <view class="chapter-card card">
+      <view class="chapter-head">
+        <view>
+          <view class="chapter-title">{{item.chapterTitle}}</view>
+          <view class="chapter-tags">
+            <block wx:for="{{item.tags}}" wx:key="*this">
+              <text class="tag">{{item}}</text>
+            </block>
+          </view>
+        </view>
+        <view class="chapter-progress">{{item.progressText}}</view>
+      </view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{item.progress}}%;"></view>
+      </view>
+
+      <block wx:for="{{item.questions}}" wx:key="id">
+        <view class="question-row" data-id="{{item.id}}" data-locked="{{item.locked}}" bindtap="openQuestion">
+          <view class="question-main">
+            <view class="question-title">{{index + 1}}. {{item.title}}</view>
+            <view class="question-tags">
+              <block wx:for="{{item.tags}}" wx:key="*this">
+                <text class="mini-tag">{{item}}</text>
+              </block>
+            </view>
+          </view>
+          <view class="question-status {{item.statusClass}}">{{item.statusText}}</view>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>

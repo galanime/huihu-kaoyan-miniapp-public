@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/discussion/discussion",
+    "pages/profile/profile",
+    "pages/account-order/account-order",
+    "pages/chapter/chapter",
+    "pages/school/school",
+    "pages/question/question",
+    "pages/exam-center/exam-center",
+    "pages/exam-room/exam-room",
+    "pages/qa-detail/qa-detail",
+    "pages/settings/settings",
+    "pages/webview/webview"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F4F7FC",
+    "navigationBarTitleText": "研题库演示版",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F7FC"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "color": "#7C8A9A",
+    "selectedColor": "#1E5BFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/discussion/discussion", "text": "讨论区" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  }
+}

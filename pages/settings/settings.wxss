@@ -1,0 +1,20 @@
+.menu {
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+
+.logout-btn {
+  margin-top: 30rpx;
+  background: #0f172a;
+  color: #fff;
+  border-radius: 999rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}

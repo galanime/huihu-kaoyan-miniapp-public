@@ -1,0 +1,47 @@
+<view wx:if="{{profile}}" class="account-page">
+  <view class="top-hero">
+    <van-tag color="rgba(255,255,255,0.16)" text-color="#FFFFFF" round>账号与订单</van-tag>
+    <view class="hero-title">学习权益状态</view>
+    <view class="hero-desc">{{profile.vipText}}</view>
+  </view>
+
+  <view class="container account-container">
+    <view class="summary-card card">
+      <view class="summary-row">
+        <view>
+          <view class="summary-label">当前手机号</view>
+          <view class="summary-value">{{profile.phone}}</view>
+        </view>
+        <van-tag type="{{profile.isVip ? 'warning' : 'primary'}}" plain round>{{profile.vipLabel}}</van-tag>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-meta-row"><text>购买时间</text><text>{{profile.purchaseTime}}</text></view>
+      <view class="summary-meta-row"><text>订单编号</text><text>{{profile.orderNo || '暂未绑定'}}</text></view>
+      <view class="summary-meta-row"><text>数据来源</text><text>本地公开演示</text></view>
+    </view>
+
+    <view class="form-card card">
+      <view class="section-title">绑定手机号</view>
+      <view class="section-desc">仅在本地浏览器缓存中保存，用于演示订单匹配流程。</view>
+      <van-cell-group inset custom-class="account-field-group">
+        <van-field label="手机号" value="{{phoneDraft}}" type="number" maxlength="11" clearable placeholder="请输入用于演示匹配的手机号" bind:change="onPhoneInput" />
+      </van-cell-group>
+      <van-button custom-class="account-secondary-button" type="primary" plain block round bind:click="bindPhoneNow">保存手机号</van-button>
+    </view>
+
+    <view class="form-card card">
+      <view class="section-title">订单匹配</view>
+      <view class="section-desc">可使用 README 中的公开演示数据体验本地状态变化。</view>
+      <van-cell-group inset custom-class="account-field-group">
+        <van-field label="订单号" value="{{orderDraft}}" clearable placeholder="请输入公开演示订单号" bind:change="onOrderInput" />
+      </van-cell-group>
+      <van-button custom-class="account-primary-button" type="primary" block round bind:click="verifyOrderNow">匹配订单</van-button>
+      <van-button wx:if="{{showBuyButton}}" custom-class="account-purchase-button" type="warning" plain block round bind:click="openPurchase">查看支付接入说明</van-button>
+    </view>
+
+    <view class="safety-card">
+      <view class="safety-title">公开演示说明</view>
+      <view class="safety-copy">本仓库不包含真实订单、支付链接、用户手机号或服务端密钥。上线前需要替换为受控后端接口。</view>
+    </view>
+  </view>
+</view>

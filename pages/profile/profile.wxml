@@ -1,0 +1,112 @@
+<view wx:if="{{profile}}" class="profile-page">
+  <view class="hero-backdrop">
+    <view class="hero-orb hero-orb-one"></view>
+    <view class="hero-orb hero-orb-two"></view>
+  </view>
+
+  <view class="container profile-shell">
+    <view class="{{identityCardClass}}">
+      <view class="identity-top">
+        <view class="avatar-stack" bindtap="chooseAvatar">
+          <image wx:if="{{displayAvatarUrl}}" class="avatar-image" src="{{displayAvatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar">{{displayAvatarText}}</view>
+          <view wx:if="{{isStudent}}" class="avatar-action">换头像</view>
+        </view>
+
+        <view class="identity-main">
+          <view wx:if="{{showNicknameEditor}}" class="name-editor">
+            <van-field custom-class="nickname-field" value="{{nicknameDraft}}" maxlength="12" clearable placeholder="请输入昵称" bind:change="onNicknameInput" />
+            <view class="editor-actions">
+              <view class="ghost-action" bindtap="cancelNicknameEdit">取消</view>
+              <view class="primary-action" bindtap="saveProfileNow">保存</view>
+            </view>
+          </view>
+
+          <view wx:else class="identity-name-row" bindtap="startNicknameEdit">
+            <view class="hero-name">{{profile.nickname}}</view>
+            <van-tag wx:if="{{isStudent}}" type="primary" plain round>编辑</van-tag>
+          </view>
+
+          <view class="identity-tags">
+            <van-tag type="primary" plain round>{{profile.roleTitle}}</van-tag>
+            <van-tag type="{{profile.isVip ? 'warning' : 'default'}}" plain round>{{profile.vipLabel}}</van-tag>
+            <van-tag wx:if="{{isStudent}}" type="success" plain round>{{profile.selectedSchoolName}}</van-tag>
+          </view>
+
+          <view wx:if="{{isStudent}}" class="identity-line">手机号：{{profile.phone}}</view>
+          <view wx:else class="identity-line">账号：{{profile.loginName}}</view>
+          <view class="identity-line identity-note">{{profile.vipText}}</view>
+          <view wx:if="{{isStudent}}" class="identity-hint">点击头像更换头像，点击昵称进行修改</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="stats-row">
+      <view class="stats-card card">
+        <view class="stats-value">{{profile.stats.answeredCount}}</view>
+        <view class="stats-label">{{statsPrimaryLabel}}</view>
+      </view>
+      <view class="stats-card card">
+        <view class="stats-value">{{profile.stats.accuracyRate}}%</view>
+        <view class="stats-label">{{statsSecondaryLabel}}</view>
+      </view>
+      <view class="stats-card card">
+        <view class="stats-value">{{profile.stats.noteCount}}</view>
+        <view class="stats-label">{{statsTertiaryLabel}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{!isStudent}}" class="account-card card">
+      <view class="section-title-sm">老师 / 管理员概览</view>
+      <view class="section-desc">当前负责范围：{{profile.schoolText}}</view>
+      <view class="section-desc">答疑处理、讨论区官方回复和工作台入口已统一收纳到下方菜单。</view>
+    </view>
+
+    <block wx:for="{{menuGroups}}" wx:key="title" wx:for-item="group">
+      <view class="menu-section">
+        <view class="section-caption">{{group.title}}</view>
+        <van-cell-group inset custom-class="profile-cell-group">
+          <block wx:for="{{group.items}}" wx:key="id" wx:for-item="menu">
+            <van-cell title="{{menu.title}}" label="{{menu.desc}}" is-link clickable data-id="{{menu.id}}" bind:click="handleMenu" />
+          </block>
+        </van-cell-group>
+      </view>
+    </block>
+
+    <view class="section-caption notes-caption">{{notesSectionTitle}}</view>
+    <block wx:if="{{hasMyNotes}}">
+      <block wx:for="{{myNotesList}}" wx:key="id">
+        <view class="note-card card">
+          <view class="note-meta">{{item.schoolName}} · {{item.chapterTitle}}</view>
+          <van-tag type="primary" plain round custom-class="note-type">{{item.typeLabel}}</van-tag>
+          <view class="note-question">{{item.questionStem}}</view>
+          <view class="note-content">{{item.content}}</view>
+          <block wx:if="{{item.hasImages}}">
+            <view class="note-images">
+              <block wx:for="{{item.images}}" wx:key="*this">
+                <image class="note-image" src="{{item}}" mode="aspectFill" lazy-load />
+              </block>
+            </view>
+          </block>
+        </view>
+      </block>
+    </block>
+
+    <block wx:elif="{{hasAssignedThreads}}">
+      <block wx:for="{{assignedThreadList}}" wx:key="id">
+        <view class="note-card card">
+          <view class="note-meta">{{item.schoolName}} · {{item.statusText}}</view>
+          <view class="note-question">{{item.title}}</view>
+          <view class="note-content">{{item.lastMessagePreview}}</view>
+        </view>
+      </block>
+    </block>
+
+    <view wx:else class="empty-card card">
+      <view class="empty-title">{{emptyTitle}}</view>
+      <view class="empty-desc">{{emptyDesc}}</view>
+    </view>
+
+    <van-button custom-class="profile-logout" type="default" block round bind:click="logout">退出登录</van-button>
+  </view>
+</view>

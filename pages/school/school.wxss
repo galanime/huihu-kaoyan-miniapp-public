@@ -1,0 +1,69 @@
+.school-hero {
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.school-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 90rpx;
+  height: 54rpx;
+  border-radius: 999rpx;
+  padding: 0 18rpx;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.school-title {
+  margin-top: 18rpx;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.question-card {
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.question-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.question-order {
+  font-size: 24rpx;
+  color: #1e64d6;
+  font-weight: 600;
+}
+
+.question-status {
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.is-right {
+  background: #eaf8ef;
+  color: #1f8e4d;
+}
+
+.is-wrong {
+  background: #fff0ee;
+  color: #d14b3f;
+}
+
+.is-pending {
+  background: #edf2f7;
+  color: #607080;
+}
+
+.question-stem {
+  margin: 16rpx 0 18rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+  font-weight: 700;
+}

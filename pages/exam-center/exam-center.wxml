@@ -1,0 +1,30 @@
+<view wx:if="{{pageData}}" class="container">
+  <view class="hero card">
+    <view class="hero-badge">{{pageData.school.shortName}} {{pageData.school.code}}</view>
+    <view class="hero-title">考试中心</view>
+    <view class="hero-desc">{{pageData.intro}}</view>
+  </view>
+
+  <view class="section-title">可用试卷</view>
+  <block wx:for="{{pageData.exams}}" wx:key="id">
+    <view class="exam-card card">
+      <view class="exam-top">
+        <view>
+          <view class="exam-title">{{item.title}}</view>
+          <view class="exam-subtitle">{{item.subtitle}}</view>
+        </view>
+        <view class="exam-status">{{item.statusText}}</view>
+      </view>
+      <view class="exam-meta-row">
+        <text class="exam-meta">{{item.durationMinutes}} 分钟</text>
+        <text class="exam-meta">{{item.objectiveCount}} 道客观题</text>
+        <text class="exam-meta">{{item.subjectiveCount}} 道主观题预留</text>
+      </view>
+      <view class="exam-desc">{{item.description}}</view>
+      <view class="exam-meta-row">
+        <text class="exam-score">{{item.scoreText}}</text>
+        <button class="btn-primary exam-btn" data-id="{{item.id}}" bindtap="startExam">{{item.statusText === '进行中' ? '继续考试' : '开始考试'}}</button>
+      </view>
+    </view>
+  </block>
+</view>

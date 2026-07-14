@@ -1,0 +1,28 @@
+# 本地 AI 过程与个人工作区文件不进入公开仓库
+.codex/
+.claude/
+.agents/
+.cursor/
+
+# 微信开发者工具私有配置与本地依赖
+project.private.config.json
+node_modules/
+miniprogram_npm/
+artifacts/generated/
+evidence/
+memory-patches/
+
+# 环境、证书和密钥材料
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.mobileprovision
+
+# 不属于小程序交付物的文件
+*.pdf
+*.ipynb
+*.py
+.DS_Store

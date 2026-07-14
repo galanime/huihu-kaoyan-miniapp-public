@@ -1,0 +1,117 @@
+.hero {
+  padding: 28rpx;
+}
+
+.hero-title {
+  font-size: 38rpx;
+  font-weight: 700;
+}
+
+.hero-meta {
+  margin-top: 12rpx;
+  color: #64748b;
+  font-size: 24rpx;
+}
+
+.sheet-scroll {
+  margin-top: 20rpx;
+  white-space: nowrap;
+}
+
+.sheet-row {
+  display: inline-flex;
+  gap: 14rpx;
+  padding-bottom: 8rpx;
+}
+
+.sheet-item {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #334155;
+  text-align: center;
+  line-height: 72rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.is-current {
+  box-shadow: 0 0 0 6rpx rgba(37, 99, 235, 0.14);
+}
+
+.is-answered {
+  background: #2563eb;
+  color: #fff;
+}
+
+.question-card {
+  margin-top: 22rpx;
+  padding: 28rpx;
+}
+
+.question-index {
+  color: #1d4ed8;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.question-stem {
+  margin-top: 18rpx;
+  font-size: 30rpx;
+  line-height: 1.7;
+}
+
+.option-row {
+  display: flex;
+  gap: 18rpx;
+  align-items: flex-start;
+  margin-top: 18rpx;
+  padding: 22rpx;
+  border-radius: 22rpx;
+  background: #f8fafc;
+  border: 2rpx solid transparent;
+}
+
+.is-selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.option-badge {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  text-align: center;
+  line-height: 52rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.ghost-btn,
+.submit-btn {
+  flex: 1;
+  border-radius: 999rpx;
+  line-height: 84rpx;
+  font-size: 28rpx;
+}
+
+.ghost-btn {
+  background: #e2e8f0;
+  color: #334155;
+}

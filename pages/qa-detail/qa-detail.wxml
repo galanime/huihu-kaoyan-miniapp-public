@@ -1,0 +1,108 @@
+<view wx:if="{{detail}}" class="container">
+  <view class="hero card">
+    <view class="hero-top">
+      <view>
+        <view class="hero-title">{{detail.title}}</view>
+        <view class="hero-meta">{{detail.schoolName}}{{detail.chapterTitle ? ' · ' + detail.chapterTitle : ''}}</view>
+      </view>
+      <view class="hero-status">{{displayStatusText}}</view>
+    </view>
+    <view wx:if="{{detail.questionStem}}" class="hero-question">{{detail.questionStem}}</view>
+    <view class="hero-content">{{detail.content}}</view>
+    <view wx:if="{{detail.assigneeText}}" class="hero-assignee">当前处理：{{detail.assigneeText}}</view>
+  </view>
+
+  <view class="section-title">消息记录</view>
+  <view class="message-flow">
+    <block wx:for="{{messageFeed}}" wx:key="id">
+      <view class="message-row {{item.bubbleClass}}">
+        <view class="message-avatar">{{item.avatarText}}</view>
+        <view class="message-bubble">
+          <view class="message-head">
+            <view class="message-name">{{item.senderName}}</view>
+            <view class="message-role">{{item.roleText}}</view>
+            <view wx:if="{{item.expertBadge}}" class="expert-chip {{item.isFeaturedExpert ? 'is-gold' : ''}} {{item.isBlackGoldExpert ? 'is-blackgold' : ''}} {{!item.isFeaturedExpert && !item.isBlackGoldExpert ? 'is-brand' : ''}}">{{item.expertBadge}}</view>
+            <view class="message-time">{{item.createdAt}}</view>
+          </view>
+          <view class="message-content">{{item.content}}</view>
+        </view>
+      </view>
+      <block wx:if="{{item.images && item.images.length}}">
+        <view class="message-image-row {{item.bubbleClass}}">
+          <view class="message-avatar ghost-avatar"></view>
+          <view class="image-grid">
+            <block wx:for="{{item.images}}" wx:key="*this">
+              <image class="feed-image" src="{{item}}" mode="aspectFill" />
+            </block>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+
+  <view wx:if="{{detail.actions.canAssign}}" class="action-card card">
+    <view class="action-title">分配老师</view>
+    <picker range="{{detail.teacherOptions}}" range-key="name" value="{{selectedTeacherPickerValue}}" bindchange="changeTeacher">
+      <view class="picker-box">{{selectedTeacherName}}</view>
+    </picker>
+    <button class="sub-btn" bindtap="assignNow">{{selectedTeacherButtonText}}</button>
+  </view>
+
+  <view wx:if="{{detail.actions.canAskTiger}}" class="action-card card">
+    <view class="action-title">遇到难题</view>
+    <view class="help-desc">如果当前问题超出老师处理范围，可直接发起升级，由灰虎考研继续跟进。</view>
+    <button class="help-btn" bindtap="askTigerNow">求助虎哥</button>
+  </view>
+
+  <view wx:if="{{detail.actions.canReply}}" class="action-card card">
+    <view class="action-title">{{detail.kind === 'discussion' ? '官方回复' : '老师回复'}}</view>
+    <textarea class="input-box" placeholder="输入回复内容" value="{{replyDraft}}" bindinput="onReplyInput" />
+    <view class="composer-toolbar">
+      <view class="plus-btn" data-field="replyImages" bindtap="chooseImages">+</view>
+      <view class="toolbar-tip">给回复补一张图会更清楚</view>
+    </view>
+    <block wx:if="{{replyImages.length}}">
+      <view class="image-grid">
+        <block wx:for="{{replyImages}}" wx:key="*this">
+          <view class="preview-wrap">
+            <image class="feed-image" src="{{item}}" mode="aspectFill" />
+            <view class="remove-image" data-field="replyImages" data-index="{{index}}" bindtap="removeImage">×</view>
+          </view>
+        </block>
+      </view>
+    </block>
+    <view class="toggle-hint">{{replyHintText}}</view>
+    <button class="btn-primary" bindtap="submitReply">{{replyActionText}}</button>
+  </view>
+
+  <view wx:if="{{detail.actions.canFollowUp}}" class="action-card card">
+    <view class="action-title">继续补充问题</view>
+    <textarea class="input-box" placeholder="输入新的追问或补充说明" value="{{followUpDraft}}" bindinput="onFollowUpInput" />
+    <view class="composer-toolbar">
+      <view class="plus-btn" data-field="followUpImages" bindtap="chooseImages">+</view>
+      <view class="toolbar-tip">可补充题目截图或笔记图片</view>
+    </view>
+    <block wx:if="{{followUpImages.length}}">
+      <view class="image-grid">
+        <block wx:for="{{followUpImages}}" wx:key="*this">
+          <view class="preview-wrap">
+            <image class="feed-image" src="{{item}}" mode="aspectFill" />
+            <view class="remove-image" data-field="followUpImages" data-index="{{index}}" bindtap="removeImage">×</view>
+          </view>
+        </block>
+      </view>
+    </block>
+    <button class="btn-primary" bindtap="submitFollowUp">提交补充</button>
+  </view>
+
+  <view wx:if="{{detail.actions.canRate}}" class="action-card card">
+    <view class="action-title">本次答疑评分</view>
+    <view class="rating-row">
+      <block wx:for="{{ratingOptions}}" wx:key="*this">
+        <view class="rating-item {{ratingScore === item ? 'is-active' : ''}}" data-score="{{item}}" bindtap="pickRating">{{item}}分</view>
+      </block>
+    </view>
+    <textarea class="input-box" placeholder="可选：补充你的评价" value="{{ratingComment}}" bindinput="onRatingCommentInput" />
+    <button class="btn-primary" bindtap="submitRating">提交评分</button>
+  </view>
+</view>

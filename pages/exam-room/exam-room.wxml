@@ -1,0 +1,31 @@
+<view wx:if="{{pageData}}" class="container">
+  <view class="hero card">
+    <view class="hero-title">{{pageData.exam.title}}</view>
+    <view class="hero-meta">{{pageData.timeText}} · {{pageData.exam.objectiveCount}} 道客观题</view>
+  </view>
+
+  <scroll-view class="sheet-scroll" scroll-x enable-flex>
+    <view class="sheet-row">
+      <block wx:for="{{pageData.answerSheet}}" wx:key="id">
+        <view class="sheet-item {{currentQuestionIndex === index ? 'is-current' : ''}} {{item.answered ? 'is-answered' : ''}}" data-index="{{index}}" bindtap="jumpQuestion">{{item.index}}</view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{currentQuestion}}" class="question-card card">
+    <view class="question-index">第 {{currentQuestionIndex + 1}} 题</view>
+    <view class="question-stem">{{currentQuestion.stem}}</view>
+    <block wx:for="{{currentQuestion.options}}" wx:key="index">
+      <view class="option-row {{currentQuestion.selectedIndex === item.index ? 'is-selected' : ''}}" data-question-id="{{currentQuestion.id}}" data-option-index="{{item.index}}" bindtap="selectOption">
+        <view class="option-badge">{{item.label}}</view>
+        <view class="option-text">{{item.text}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="footer-actions">
+    <button class="ghost-btn" bindtap="goPrev">上一题</button>
+    <button class="ghost-btn" bindtap="goNext">下一题</button>
+    <button class="btn-primary submit-btn" bindtap="submitExam">交卷</button>
+  </view>
+</view>

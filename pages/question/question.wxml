@@ -1,0 +1,106 @@
+<view wx:if="{{question}}" class="container">
+  <view class="card question-panel {{question.result ? 'is-reviewed' : 'is-answering'}}">
+    <view wx:if="{{question.result}}" class="watermark">{{question.watermarkText}}</view>
+    <view wx:if="{{question.result}}" class="question-school">{{question.school.name}} · {{question.chapterTitle}}</view>
+    <view class="question-stem">{{question.stem}}</view>
+
+    <block wx:for="{{displayOptions}}" wx:key="index">
+      <view class="option-item {{item.selected ? 'is-selected' : ''}}" data-index="{{item.index}}" bindtap="selectOption">
+        <view class="option-label">{{item.label}}</view>
+        <view class="option-text">{{item.text}}</view>
+        <view wx:if="{{item.selected}}" class="option-check">已选</view>
+      </view>
+    </block>
+
+    <button class="btn-primary submit-btn" bindtap="submitCurrentAnswer">提交答案</button>
+  </view>
+
+  <view wx:if="{{question.result}}" class="card result-panel">
+    <view class="section-title">答题结果</view>
+    <view class="result-row"><text class="result-label">你的答案</text><text class="result-value">{{question.result.selectedAnswerText}}</text></view>
+    <view class="result-row"><text class="result-label">正确答案</text><text class="result-value">{{question.result.correctAnswerText}}</text></view>
+    <view class="result-row"><text class="result-label">结果</text><text class="result-value {{question.result.resultClass}}">{{question.result.resultText}}</text></view>
+    <view class="explanation">{{question.explanation}}</view>
+  </view>
+
+  <view wx:if="{{question.result}}" class="card stats-panel">
+    <view class="section-title">做题统计</view>
+    <view wx:if="{{question.permission.statsEnabled}}">
+      <view class="stats-grid">
+        <view class="stats-item"><view class="stats-number">{{question.stats.accuracyRate}}%</view><view class="muted">全站正确率</view></view>
+        <view class="stats-item"><view class="stats-number">{{question.stats.totalAttempts}}</view><view class="muted">累计作答人数</view></view>
+      </view>
+      <view wx:if="{{question.stats.mostWrongOption}}" class="mistake-box">
+        <view class="mistake-title">最易错选项</view>
+        <view class="mistake-value">{{question.stats.mostWrongOption.label}}. {{question.stats.mostWrongOption.text}}</view>
+        <view class="muted">{{question.stats.mostWrongOption.wrongRate}}% 的用户在该项上出错</view>
+      </view>
+    </view>
+    <view wx:else class="vip-hint">{{question.permission.freeHint}}</view>
+  </view>
+
+  <view wx:if="{{question.result}}" class="card editor-panel">
+    <view class="section-title">题目笔记</view>
+    <textarea class="editor-input" placeholder="记录公式、思路和易错点，可附图片" maxlength="300" value="{{noteDraft}}" bindinput="onNoteInput" />
+    <view class="composer-toolbar">
+      <view class="plus-btn" data-field="noteImages" bindtap="chooseImages">+</view>
+      <view class="upload-tip">添加图片辅助记录</view>
+      <button class="btn-primary mini-submit" bindtap="saveNote">保存笔记</button>
+    </view>
+    <block wx:if="{{noteImages.length}}">
+      <view class="image-grid">
+        <block wx:for="{{noteImages}}" wx:key="*this">
+          <view class="preview-wrap">
+            <image class="feed-image" src="{{item}}" mode="aspectFill" lazy-load />
+            <view class="remove-image" data-field="noteImages" data-index="{{index}}" bindtap="removeImage">×</view>
+          </view>
+        </block>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{question.result}}" class="card editor-panel">
+    <view class="section-title">题目评论</view>
+    <textarea class="editor-input" placeholder="补充理解、提问或与其他同学讨论" maxlength="300" value="{{commentDraft}}" bindinput="onCommentInput" />
+    <view class="composer-toolbar">
+      <view class="plus-btn" data-field="commentImages" bindtap="chooseImages">+</view>
+      <view class="upload-tip">评论也支持带图补充</view>
+      <button class="btn-primary mini-submit" bindtap="saveComment">发布评论</button>
+    </view>
+    <block wx:if="{{commentImages.length}}">
+      <view class="image-grid">
+        <block wx:for="{{commentImages}}" wx:key="*this">
+          <view class="preview-wrap">
+            <image class="feed-image" src="{{item}}" mode="aspectFill" lazy-load />
+            <view class="remove-image" data-field="commentImages" data-index="{{index}}" bindtap="removeImage">×</view>
+          </view>
+        </block>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{question.result}}" class="card comments-panel">
+    <view class="section-title">本题讨论</view>
+    <block wx:for="{{question.comments}}" wx:key="id">
+      <view class="comment-item">
+        <view class="comment-type">{{item.typeLabel}}</view>
+        <view class="comment-content">{{item.content}}</view>
+        <block wx:if="{{item.images && item.images.length}}">
+          <view class="image-grid">
+            <block wx:for="{{item.images}}" wx:key="*this">
+              <image class="feed-image" src="{{item}}" mode="aspectFill" lazy-load />
+            </block>
+          </view>
+        </block>
+        <view class="muted">{{item.author}} · {{item.createdAt}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="nav-row">
+    <button class="nav-btn secondary" bindtap="goPrev">上一题</button>
+    <button class="nav-btn" bindtap="goNext">下一题</button>
+  </view>
+
+  <button wx:if="{{question.result}}" class="feedback-btn" bindtap="contactService">客服反馈 / 答疑</button>
+</view>

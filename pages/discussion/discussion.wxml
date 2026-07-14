@@ -1,0 +1,161 @@
+<view wx:if="{{feed}}" class="container">
+  <view wx:if="{{feed.mode === 'student'}}">
+    <view class="main-tabs">
+      <view class="main-tab {{activeTab === 'discussion' ? 'is-active' : ''}}" data-id="discussion" bindtap="switchMainTab">讨论区</view>
+      <view class="main-tab {{activeTab === 'qa' ? 'is-active' : ''}}" data-id="qa" bindtap="switchMainTab">答疑专区</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'discussion'}}">
+      <view class="filter-tabs">
+        <block wx:for="{{feed.filterTabs}}" wx:key="id">
+          <view class="filter-tab {{filterType === item.id ? 'is-active' : ''}}" data-id="{{item.id}}" bindtap="switchFilter">{{item.text}}</view>
+        </block>
+      </view>
+
+      <picker wx:if="{{filterType === 'school'}}" range="{{feed.schoolOptions}}" range-key="text" bindchange="changeSchoolFilter">
+        <view class="picker-box card">按院校筛选：点击切换</view>
+      </picker>
+      <picker wx:if="{{filterType === 'chapter'}}" range="{{feed.chapterOptions}}" range-key="text" bindchange="changeChapterFilter">
+        <view class="picker-box card">按章节筛选：点击切换</view>
+      </picker>
+
+      <view class="composer card">
+        <textarea class="composer-input" placeholder="写下你的备考问题、经验或想法" maxlength="300" value="{{draft}}" bindinput="onDraftInput" />
+        <view class="composer-toolbar">
+          <view class="plus-btn" data-field="draftImages" bindtap="chooseImages">+</view>
+          <view class="toolbar-tip">讨论区支持带图发帖</view>
+          <button class="btn-primary composer-btn" bindtap="submitPost">发布</button>
+        </view>
+        <block wx:if="{{draftImages.length}}">
+          <view class="image-grid">
+            <block wx:for="{{draftImages}}" wx:key="*this">
+              <view class="preview-wrap">
+                <image class="feed-image" src="{{item}}" mode="aspectFill" />
+                <view class="remove-image" data-field="draftImages" data-index="{{index}}" bindtap="removeImage">×</view>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+
+      <block wx:for="{{feed.posts}}" wx:key="id">
+        <view class="post-card card" data-id="{{item.id}}" data-kind="discussion" bindtap="openThread">
+          <view class="post-meta">
+            <view>
+              <view class="post-title">{{item.title}}</view>
+              <view class="post-sub">{{item.schoolName}}{{item.chapterTitle ? ' · ' + item.chapterTitle : ''}}</view>
+            </view>
+            <view class="post-badge">{{item.likesCount}}赞</view>
+          </view>
+          <view wx:if="{{item.questionStem}}" class="post-question">{{item.questionStem}}</view>
+          <view class="post-content">{{item.content}}</view>
+          <view wx:if="{{item.officialReply}}" class="official-reply {{item.officialReply.isFeatured ? 'is-featured' : ''}} {{item.officialReply.isBlackGold ? 'is-blackgold' : ''}}">
+            <view class="official-label">官方回复</view>
+            <view class="official-author">{{item.officialReply.senderLabel}}</view>
+            <view wx:if="{{item.officialReply.expertBadge}}" class="official-chip {{item.officialReply.isBlackGold ? 'is-blackgold' : ''}}">{{item.officialReply.expertBadge}}</view>
+            <view class="official-content">{{item.officialReply.content}}</view>
+            <block wx:if="{{item.officialReply.images && item.officialReply.images.length}}">
+              <view class="image-grid">
+                <block wx:for="{{item.officialReply.images}}" wx:key="*this">
+                  <image class="feed-image" src="{{item}}" mode="aspectFill" />
+                </block>
+              </view>
+            </block>
+          </view>
+          <block wx:if="{{item.images && item.images.length}}">
+            <view class="image-grid">
+              <block wx:for="{{item.images}}" wx:key="*this">
+                <image class="feed-image" src="{{item}}" mode="aspectFill" />
+              </block>
+            </view>
+          </block>
+          <view class="post-footer muted">{{item.author}} · {{item.createdAt}} · {{item.repliesCount}}回复</view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{activeTab === 'qa'}}">
+      <view class="qa-box card">
+        <view class="qa-type-row">
+          <view class="qa-type {{qaType === 'question' ? 'is-active' : ''}}" data-type="question" bindtap="switchQaType">题目答疑</view>
+          <view class="qa-type {{qaType === 'feedback' ? 'is-active' : ''}}" data-type="feedback" bindtap="switchQaType">反馈答疑</view>
+        </view>
+        <input class="qa-title-input" placeholder="输入答疑标题" value="{{qaTitle}}" bindinput="onQaTitleInput" />
+        <view wx:if="{{linkedQuestionStem}}" class="linked-question">关联题目：{{linkedQuestionStem}}</view>
+        <textarea class="composer-input" placeholder="输入你的问题、反馈或答疑补充" maxlength="500" value="{{qaDraft}}" bindinput="onQaDraftInput" />
+        <view class="composer-toolbar">
+          <view class="plus-btn" data-field="qaImages" bindtap="chooseImages">+</view>
+          <text class="toolbar-tip">反馈答疑和题目答疑都支持最多 3 张图片</text>
+          <button class="btn-primary composer-btn" bindtap="submitQa">提交答疑</button>
+        </view>
+        <block wx:if="{{qaImages.length}}">
+          <view class="image-grid">
+            <block wx:for="{{qaImages}}" wx:key="*this">
+              <view class="preview-wrap">
+                <image class="feed-image" src="{{item}}" mode="aspectFill" />
+                <view class="remove-image" data-field="qaImages" data-index="{{index}}" bindtap="removeImage">×</view>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+
+      <block wx:for="{{feed.qaPosts}}" wx:key="id">
+        <view class="post-card card" data-id="{{item.id}}" data-kind="qa" bindtap="openThread">
+          <view class="post-meta">
+            <view>
+              <view class="post-title">{{item.title}}</view>
+              <view class="post-sub">{{item.schoolName}}{{item.chapterTitle ? ' · ' + item.chapterTitle : ''}}</view>
+            </view>
+            <view class="qa-status">{{item.statusText}}</view>
+          </view>
+          <view wx:if="{{item.questionStem}}" class="post-question">{{item.questionStem}}</view>
+          <view class="post-content">{{item.content}}</view>
+          <block wx:if="{{item.images && item.images.length}}">
+            <view class="image-grid">
+              <block wx:for="{{item.images}}" wx:key="*this">
+                <image class="feed-image" src="{{item}}" mode="aspectFill" />
+              </block>
+            </view>
+          </block>
+          <view class="post-footer muted">{{item.author}} · {{item.createdAt}} · {{item.repliesCount}}条回复</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view class="staff-summary">
+      <block wx:for="{{feed.overviewCards}}" wx:key="label">
+        <view class="staff-summary-card card">
+          <view class="staff-summary-value">{{item.value}}</view>
+          <view class="staff-summary-label">{{item.label}}</view>
+        </view>
+      </block>
+    </view>
+
+    <picker range="{{feed.statusOptions}}" range-key="text" bindchange="changeStaffStatus">
+      <view class="picker-box card">按状态筛选：点击切换</view>
+    </picker>
+    <picker range="{{feed.schoolOptions}}" range-key="text" bindchange="changeStaffSchool">
+      <view class="picker-box card">按院校筛选：点击切换</view>
+    </picker>
+    <picker range="{{feed.assigneeOptions}}" range-key="text" bindchange="changeStaffAssignee">
+      <view class="picker-box card">按处理人筛选：点击切换</view>
+    </picker>
+
+    <block wx:for="{{feed.threads}}" wx:key="id">
+      <view class="post-card card" data-id="{{item.id}}" data-kind="qa" bindtap="openThread">
+        <view class="post-meta">
+          <view>
+            <view class="post-title">{{item.title}}</view>
+            <view class="post-sub">{{item.schoolName}} · {{item.priorityText}} · {{item.assigneeText}}</view>
+          </view>
+          <view class="qa-status">{{item.statusText}}</view>
+        </view>
+        <view class="post-content">{{item.lastMessagePreview}}</view>
+        <view class="post-footer muted">{{item.author}} · {{item.lastMessageTime}} · {{item.followUpCount}}次追问</view>
+      </view>
+    </block>
+  </view>
+</view>

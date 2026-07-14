@@ -1,0 +1,288 @@
+.login-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 88% 5%, rgba(130, 171, 255, 0.32), transparent 27%),
+    linear-gradient(180deg, #102a56 0, #1e5bff 27%, #f4f7fc 27%, #f4f7fc 100%);
+}
+
+.hero {
+  padding: 72rpx 32rpx 62rpx;
+  color: #ffffff;
+}
+
+.hero-title {
+  margin-top: 26rpx;
+  font-size: 56rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+  line-height: 1.28;
+}
+
+.hero-highlight {
+  color: #cfe0ff;
+}
+
+.hero-desc {
+  margin-top: 18rpx;
+  max-width: 650rpx;
+  font-size: 27rpx;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.login-container {
+  padding-top: 0;
+  padding-bottom: calc(64rpx + env(safe-area-inset-bottom));
+}
+
+.steps-card {
+  margin-top: -30rpx;
+  padding: 28rpx 24rpx;
+}
+
+.section-kicker {
+  color: #1e5bff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.steps-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 22rpx;
+}
+
+.step-item {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.step-number {
+  width: 42rpx;
+  height: 42rpx;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e5bff, #5b8cff);
+  color: #ffffff;
+  font-size: 23rpx;
+  font-weight: 800;
+  line-height: 42rpx;
+}
+
+.step-line {
+  width: 36rpx;
+  height: 2rpx;
+  margin-top: 20rpx;
+  background: #d8e3fa;
+}
+
+.step-name {
+  margin-top: 12rpx;
+  color: #122b52;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.step-desc {
+  margin-top: 6rpx;
+  color: #8290a4;
+  font-size: 20rpx;
+  line-height: 1.45;
+}
+
+.block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-top: 42rpx;
+}
+
+.block-head.compact {
+  margin-top: 0;
+}
+
+.block-title {
+  color: #102a56;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.block-desc {
+  margin-top: 10rpx;
+  color: #74839a;
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.school-grid {
+  display: grid;
+  gap: 18rpx;
+  margin-top: 20rpx;
+}
+
+.school-card {
+  padding: 24rpx;
+  overflow: hidden;
+  border: 2rpx solid #dce5f4;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.school-card.is-active {
+  border-color: #1e5bff;
+  background: linear-gradient(135deg, #ffffff, #eef4ff);
+  box-shadow: 0 16rpx 40rpx rgba(30, 91, 255, 0.16);
+}
+
+.school-top,
+.school-footer,
+.school-brand {
+  display: flex;
+}
+
+.school-top,
+.school-footer {
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.school-brand {
+  flex: 1;
+  min-width: 0;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.school-logo {
+  width: 72rpx;
+  height: 72rpx;
+  flex-shrink: 0;
+  border-radius: 18rpx;
+  background: #f2f6ff;
+}
+
+.school-meta {
+  min-width: 0;
+}
+
+.school-name {
+  color: #102a56;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.school-subject {
+  margin-top: 7rpx;
+  color: #71829b;
+  font-size: 23rpx;
+}
+
+.school-code {
+  padding: 8rpx 13rpx;
+  height: fit-content;
+  border-radius: 12rpx;
+  background: #eaf1ff;
+  color: #1e5bff;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.school-footer {
+  align-items: center;
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx solid #edf1f7;
+}
+
+.school-intro {
+  flex: 1;
+  color: #728198;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.school-check {
+  flex-shrink: 0;
+  color: #1e5bff;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.info-card {
+  margin-top: 28rpx;
+  padding: 26rpx 0 0;
+  overflow: hidden;
+}
+
+.info-card .block-head {
+  padding: 0 26rpx;
+}
+
+.login-field-group,
+.staff-field-group {
+  margin: 20rpx 0 0;
+}
+
+.login-primary-button {
+  margin-top: 28rpx;
+  box-shadow: 0 16rpx 34rpx rgba(30, 91, 255, 0.24);
+}
+
+.footer-copy {
+  margin: 24rpx 18rpx 0;
+  color: #8492a7;
+  font-size: 22rpx;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.demo-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  margin-top: 24rpx;
+  color: #61728b;
+  font-size: 23rpx;
+}
+
+.staff-sheet {
+  padding: 52rpx 28rpx calc(42rpx + env(safe-area-inset-bottom));
+}
+
+.sheet-badge {
+  color: #1e5bff;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.sheet-title {
+  margin-top: 12rpx;
+  color: #102a56;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.sheet-desc,
+.staff-hint {
+  margin-top: 14rpx;
+  color: #74839a;
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.staff-hint {
+  padding: 16rpx 18rpx;
+  border-radius: 16rpx;
+  background: #f4f7fc;
+  color: #51647e;
+}
+
+.staff-login-button {
+  margin-top: 26rpx;
+}

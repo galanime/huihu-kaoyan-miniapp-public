@@ -1,0 +1,19 @@
+<view wx:if="{{school}}" class="container">
+  <view class="school-hero card">
+    <view class="school-pill" style="background: {{school.accent}};">{{school.shortName}}</view>
+    <view class="school-title">{{school.name}}</view>
+    <view class="muted">{{school.intro}}</view>
+  </view>
+
+  <view class="section-title">题目列表</view>
+  <block wx:for="{{questions}}" wx:key="id">
+    <view class="question-card card" data-id="{{item.id}}" bindtap="openQuestion">
+      <view class="question-head">
+        <view class="question-order">第 {{item.order}} 题</view>
+        <view class="question-status {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="question-stem">{{item.stem}}</view>
+      <view class="muted">点击查看题目、答案、统计和笔记</view>
+    </view>
+  </block>
+</view>

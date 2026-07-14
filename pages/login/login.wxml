@@ -1,0 +1,99 @@
+<view class="login-page">
+  <view class="hero">
+    <van-tag type="primary" color="rgba(255,255,255,0.16)" text-color="#FFFFFF" round>通信原理题库</van-tag>
+    <view class="hero-title">选定院校，
+      <text class="hero-highlight">立即开练</text>
+    </view>
+    <view class="hero-desc">先从目标院校进入题库。手机号和订单信息为可选项，可在“我的”中随时补充。</view>
+  </view>
+
+  <view class="container login-container">
+    <view class="steps-card card">
+      <view class="section-kicker">开始使用</view>
+      <view class="steps-row">
+        <view class="step-item">
+          <view class="step-number">1</view>
+          <view class="step-name">选择院校</view>
+          <view class="step-desc">匹配题库范围</view>
+        </view>
+        <view class="step-line"></view>
+        <view class="step-item">
+          <view class="step-number">2</view>
+          <view class="step-name">补充信息</view>
+          <view class="step-desc">可稍后填写</view>
+        </view>
+        <view class="step-line"></view>
+        <view class="step-item">
+          <view class="step-number">3</view>
+          <view class="step-name">开始练习</view>
+          <view class="step-desc">章节、考试、答疑</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="block-head">
+      <view>
+        <view class="block-title">目标院校</view>
+        <view class="block-desc">选择后首页、章节和题目会同步切换。</view>
+      </view>
+      <van-tag type="primary" plain round>{{schools.length}} 所院校</van-tag>
+    </view>
+
+    <view class="school-grid">
+      <block wx:for="{{schools}}" wx:key="id">
+        <view class="{{item.cardClass}}" data-id="{{item.id}}" bindtap="selectSchool">
+          <view class="school-top">
+            <view class="school-brand">
+              <image class="school-logo" src="{{item.logo}}" mode="aspectFit" lazy-load />
+              <view class="school-meta">
+                <view class="school-name">{{item.name}}</view>
+                <view class="school-subject">{{item.subject}}</view>
+              </view>
+            </view>
+            <view class="school-code">{{item.code}}</view>
+          </view>
+          <view class="school-footer">
+            <view class="school-intro">{{item.intro}}</view>
+            <view class="school-check">{{item.selectedText}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="info-card card">
+      <view class="block-head compact">
+        <view>
+          <view class="block-title">账号信息</view>
+          <view class="block-desc">可选填；用于本地演示的订单状态同步。</view>
+        </view>
+        <van-tag type="success" plain round>可后补</van-tag>
+      </view>
+      <van-cell-group inset custom-class="login-field-group">
+        <van-field label="手机号" value="{{phone}}" type="number" maxlength="11" clearable placeholder="请输入 11 位手机号" bind:change="onPhoneInput" />
+        <van-field label="订单号" value="{{orderDraft}}" clearable placeholder="可暂时留空" bind:change="onOrderInput" />
+      </van-cell-group>
+    </view>
+
+    <van-button custom-class="login-primary-button" type="primary" block round bind:click="enterStudentApp">{{enterButtonText}}</van-button>
+    <view class="footer-copy">公开演示版使用本地 Mock 数据，不会发起支付或上传信息。</view>
+
+    <view class="demo-entry" bindtap="openStaffPanel">
+      <van-tag type="warning" plain round>演示角色入口</van-tag>
+      <text>老师 / 管理员工作台</text>
+    </view>
+  </view>
+
+  <van-popup show="{{staffPanelVisible}}" position="bottom" round closeable bind:close="closeStaffPanel">
+    <view class="staff-sheet">
+      <view class="sheet-badge">公开演示</view>
+      <view class="sheet-title">老师 / 管理员工作台</view>
+      <view class="sheet-desc">仅用于体验答疑、讨论处理和工作台界面；不连接真实后台。</view>
+      <view class="staff-hint">{{staffHint}}</view>
+      <van-cell-group inset custom-class="staff-field-group">
+        <van-field label="账号" value="{{staffAccount}}" clearable placeholder="请输入演示账号" bind:change="onStaffAccountInput" />
+        <van-field label="密码" value="{{staffPassword}}" password placeholder="请输入演示密码" bind:change="onStaffPasswordInput" />
+      </van-cell-group>
+      <van-button custom-class="staff-login-button" type="primary" block round bind:click="enterStaffApp">进入演示工作台</van-button>
+    </view>
+  </van-popup>
+</view>

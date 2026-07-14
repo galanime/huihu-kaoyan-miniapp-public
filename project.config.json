@@ -1,0 +1,53 @@
+{
+  "description": "研题库公开演示版：本地 Mock 数据与 UI 组件库示例",
+  "packOptions": {
+    "ignore": [
+      { "type": "glob", "value": ".codex/**" },
+      { "type": "glob", "value": ".claude/**" },
+      { "type": "glob", "value": "**/*.pdf" },
+      { "type": "glob", "value": "**/*.ipynb" },
+      { "type": "glob", "value": "**/*.key" },
+      { "type": "glob", "value": "**/*.pem" },
+      { "type": "glob", "value": "**/project.private.config.json" }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "enhance": true,
+    "compileHotReLoad": true,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmManually": false,
+    "lazyloadPlaceholderEnable": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.6.5",
+  "appid": "",
+  "projectname": "huihu-kaoyan-miniapp-public",
+  "simulatorType": "wechat",
+  "condition": {},
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
+}

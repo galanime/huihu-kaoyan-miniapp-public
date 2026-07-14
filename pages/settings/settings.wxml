@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="menu card" bindtap="handleAccountSecurity">
+    <view class="menu-title">账号安全</view>
+    <view class="muted">修改手机号、登录保护、切换院校</view>
+  </view>
+  <view class="menu card" bindtap="handlePolicy">
+    <view class="menu-title">用户协议与隐私政策</view>
+    <view class="muted">展示产品协议、隐私政策和合规说明</view>
+  </view>
+  <view class="menu card" bindtap="handleContact">
+    <view class="menu-title">联系客服</view>
+    <view class="muted">提交题目纠错、建议和订单问题</view>
+  </view>
+  <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+</view>
