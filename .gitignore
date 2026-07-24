@@ -6,6 +6,7 @@
 
 # 微信开发者工具私有配置与本地依赖
 project.private.config.json
+project.config 2.json
 node_modules/
 miniprogram_npm/
 artifacts/generated/
